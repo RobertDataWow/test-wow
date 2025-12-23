@@ -1,0 +1,23 @@
+meta {
+  name: update todo
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{url}}/v1/todo-items/019b45ba-1afe-70f4-8ae2-455360b27026
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "robert-update",
+    "details": "this is item"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

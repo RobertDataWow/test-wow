@@ -1,0 +1,32 @@
+meta {
+  name: sign-up
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/v1/auth/sign-up
+  body: json
+  auth: inherit
+}
+
+headers {
+  idempotency-key: 019afe47-7e4f-75e8-ad1f-44b2dd50e205
+}
+
+body:json {
+  {
+    "account": {
+      "username": "superadminx@example.com",
+      "password": "password"
+    },
+    "user": {
+      "firstName": "bobby",
+      "lastName": "jones"
+    }
+  }
+}
+
+script:post-response {
+  bru.setEnvVar('token',res?.body?.token)
+}
